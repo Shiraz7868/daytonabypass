@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dayzero — Daytona, without the limits</title>
+  <meta name="description" content="Attach any VPS to Daytona in seconds. Paste your API key and the Daytona SSH one-liner — no loops or agents left on your server.">
+  <meta name="theme-color" content="#05060a">
+  <meta property="og:title" content="Dayzero — Daytona, without the limits">
+  <meta property="og:description" content="Paste your API key and the Daytona SSH line. The bridge runs the attach command once. Your box joins Daytona as a live node — no loops left behind.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="assets/config.js"></script>
+  <script defer src="assets/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#top">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <div class="aurora" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="gridlines" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Dayzero — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      </span>
+      <span class="brand-name">Dayzero</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="attach.html">Attach</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="#how">Learn</a>
+      <a class="btn btn-primary btn-sm" href="attach.html">Attach VPS</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="badge reveal"><span class="dot"></span> daytona bypass · live bridge · free</span>
+          <h1 class="reveal" style="--d:.06s">Daytona,<br><span class="grad">without the limits.</span></h1>
+          <p class="lead reveal" style="--d:.12s">
+            Paste your API key and the Daytona SSH line — the bridge runs the attach command
+            for you and your box joins Daytona as a live node. <strong>No loops. Nothing left behind.</strong>
+          </p>
+          <div class="hero-cta reveal" style="--d:.18s">
+            <a class="btn btn-primary btn-lg" href="attach.html">
+              Attach a VPS
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#how">How it works</a>
+          </div>
+
+          <dl class="stats reveal" style="--d:.24s">
+            <div class="stat">
+              <dt>Steps to attach</dt>
+              <dd><span data-count="3">3</span></dd>
+            </div>
+            <div class="stat">
+              <dt>Average attach</dt>
+              <dd><span data-count="60" data-suffix="s">60s</span></dd>
+            </div>
+            <div class="stat">
+              <dt>Loops left on your VPS</dt>
+              <dd><span data-count="0">0</span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:.2s">
+          <div class="term term-hero">
+            <div class="term-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">dayzero — attach</span>
+              <span class="term-chip">ssh</span>
+            </div>
+            <pre class="term-body" id="heroTerm" aria-label="Example attach terminal">$ attach vps
+  api key  dz_live_••••••••
+  ssh line ssh -p 2222 sbx_…#…@ssh.pdx-1
+→ ssh    handshake ok
+→ bridge running attach (one-shot)
+→ node   registering with daytona
+✓ vps-7f3a is live · 0.8s
+  no loop started · nothing left on the box</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== STRIP ============================== -->
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <span class="strip-item">SSH keys</span>
+        <span class="strip-item">Live bridge</span>
+        <span class="strip-item">Fast attach</span>
+        <span class="strip-item">One command</span>
+        <span class="strip-item">API key auth</span>
+        <span class="strip-item">One-shot</span>
+        <span class="strip-item">No loops</span>
+        <span class="strip-item">Daytona</span>
+        <span class="strip-item">SSH keys</span>
+        <span class="strip-item">Live bridge</span>
+        <span class="strip-item">Fast attach</span>
+        <span class="strip-item">One command</span>
+        <span class="strip-item">API key auth</span>
+        <span class="strip-item">One-shot</span>
+        <span class="strip-item">No loops</span>
+        <span class="strip-item">Daytona</span>
+      </div>
+    </div>
+
+    <!-- ============================== HOW ============================== -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Three steps. <span class="grad">One command.</span></h2>
+          <p>You never touch a terminal unless you want to. Paste, click, done — the bridge does the SSH work for you.</p>
+        </header>
+
+        <div class="steps">
+          <article class="card step spot reveal" style="--d:.05s">
+            <span class="step-n">01</span>
+            <h3>Paste two things</h3>
+            <p>Your API key and the Daytona SSH one-liner — exactly as Daytona gives it. Nothing to install by hand.</p>
+            <span class="step-tag">api key · ssh line</span>
+          </article>
+
+          <article class="card step spot reveal" style="--d:.12s">
+            <span class="step-n">02</span>
+            <h3>The bridge runs the command</h3>
+            <p>A lightweight relay opens the SSH session and fires the attach command. You can watch it happen live.</p>
+            <span class="step-tag">bridge · ssh · attach</span>
+          </article>
+
+          <article class="card step spot reveal" style="--d:.19s">
+            <span class="step-n">03</span>
+            <h3>Daytona picks up the node</h3>
+            <p>Your VPS registers as a live node and the bridge disconnects. No loop, no agent left running.</p>
+            <span class="step-tag">node online · 0 loops</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FEATURES ============================== -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="eyebrow">Features</span>
+          <h2>Built to stay <span class="grad">out of your way.</span></h2>
+          <p>Everything you need to attach a box — nothing that keeps running after.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card spot reveal" style="--d:.05s">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+            </span>
+            <h3>One-shot SSH attach</h3>
+            <p>Paste your API key and the Daytona SSH command. The bridge connects once, runs the attach command and closes the session.</p>
+          </article>
+
+          <article class="card spot reveal" style="--d:.1s">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0"/><path d="M7.5 12a4.5 4.5 0 0 1 9 0"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 13.5V20"/></svg>
+            </span>
+            <h3>Free hosted bridge</h3>
+            <p>Nothing to deploy on your side — the relay is hosted for you. Point <code>apiBase</code> at any instance to swap it in one line.</p>
+          </article>
+
+          <article class="card spot reveal" style="--d:.15s">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 4 12l4 8M16 4l4 8-4 8"/><path d="M13.5 5l-3 14"/></svg>
+            </span>
+            <h3>Keyed attach</h3>
+            <p>Every attach call is authenticated with your API key before a single SSH packet leaves the bridge.</p>
+          </article>
+
+          <article class="card spot reveal" style="--d:.2s">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><path d="M3 3l18 18"/></svg>
+            </span>
+            <h3>Zero loop overhead</h3>
+            <p>No keepalive loop, no cron, no daemon. Nothing stays running on your VPS after the attach.</p>
+          </article>
+
+          <article class="card spot reveal" style="--d:.25s">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <h3>Nothing stored</h3>
+            <p>The SSH line and API key pass through for the single attach call and are never saved.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Straight <span class="grad">answers.</span></h2>
+        </header>
+
+        <div class="faq reveal">
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              What does “bypass Daytona” mean here?
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>You bring any VPS. Dayzero runs the attach command on it and registers it as a node — your workloads run on your box, with Daytona's limits out of the way.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Does anything keep running on my VPS?
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>No. There is no keep-alive loop and no background daemon. The attach command runs once and exits, then the SSH session closes.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Is the bridge optional?
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>It is the default free relay that makes the SSH call for you. You can point <code>apiBase</code> at any host to swap it in one line.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              What do I paste on the Attach page?
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>Your API key and the Daytona SSH one-liner — <code>ssh -p 2222 sbx_…#token@ssh.pdx-1.us-west.daytona.com</code> — exactly as Daytona gives it.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Where do I get an API key?
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>It is the key configured on your bridge. Keys look like <code>dz_live_…</code> — paste it on the Attach page together with your VPS SSH details.</p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" type="button" aria-expanded="false">
+              Is my SSH line stored?
+              <span class="plus" aria-hidden="true"></span>
+            </button>
+            <div class="faq-a"><div><p>No. It is used for the single attach call and then discarded.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CTA ============================== -->
+    <section class="wrap">
+      <div class="cta-band reveal">
+        <h2>Your VPS is one command <span class="grad">from live.</span></h2>
+        <p>Paste the host, let the bridge do the rest. No loops, no leftovers — just a node online.</p>
+        <a class="btn btn-primary btn-lg" href="attach.html">
+          Attach a VPS
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Dayzero — home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+            </span>
+            <span class="brand-name">Dayzero</span>
+          </a>
+          <p>Daytona bypass bridge — attach any SSH VPS as a live node in one step.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="attach.html">Attach VPS</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Start</h4>
+          <a href="attach.html">Attach a VPS</a>
+          <a href="#how">How it works</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Dayzero — Daytona bypass bridge.</span>
+        <span>fast attach · no loops · nothing left behind</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
