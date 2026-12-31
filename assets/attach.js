@@ -224,31 +224,40 @@
           let res = null;
           let data = null;
           let lastErr = null;
+          const ATTEMPTS = 3;
+
           for (const base of ordered) {
-            try {
-              const r = await fetch(`${base}/v1/attach`, {
-                method: 'POST',
-                headers: {
-                  'Authorization': `Bearer ${apiKey}`,
-                  'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ ssh }),
-              });
-              const ct = r.headers.get('content-type') || '';
-              if (!ct.includes('application/json')) {
-                /* Non-JSON reply = edge/proxy error page (405/502/...), try the next endpoint. */
-                lastErr = new Error(`bridge replied ${r.status} via proxy`);
-                continue;
+            for (let attempt = 1; attempt <= ATTEMPTS && !res; attempt += 1) {
+              try {
+                const r = await fetch(`${base}/v1/attach`, {
+                  method: 'POST',
+                  headers: {
+                    'Authorization': `Bearer ${apiKey}`,
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({ ssh }),
+                });
+                const ct = r.headers.get('content-type') || '';
+                if (!ct.includes('application/json')) {
+                  /* Non-JSON reply = edge/proxy error page (405/502/...): retry, then next endpoint. */
+                  throw new Error(`bridge replied ${r.status} via proxy`);
+                }
+                res = r;
+                data = await r.json().catch(() => ({}));
+                break;
+              } catch (err) {
+                lastErr = err;
+                if (attempt < ATTEMPTS) {
+                  appendLog('t-dim', `→ bridge     retry ${attempt}/${ATTEMPTS - 1} · ${err && err.message ? err.message : 'network error'}`);
+                  await wait(700 * attempt);
+                }
               }
-              res = r;
-              data = await r.json().catch(() => ({}));
-              break;
-            } catch (err) {
-              lastErr = err;
             }
+            if (res) break;
           }
           if (!res) {
-            throw new Error(lastErr && lastErr.message ? lastErr.message : 'bridge unreachable — network blocked or server down');
+            const msg = lastErr && lastErr.message ? lastErr.message : 'network error';
+            throw new Error(`${msg} — retried ${ATTEMPTS}x on every endpoint, bridge still unreachable`);
           }
           if (!res.ok) {
             if (data && data.output) {
