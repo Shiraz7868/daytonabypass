@@ -287,7 +287,7 @@
     const left = Math.max(0, Math.round((sw - w) / 2));
     const top = Math.max(0, Math.round((sh - h) / 2));
     return window.open(
-      'taskpop.html?v=12',
+      'taskpop.html?v=13',
       'dayzeroTask',
       `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,menubar=no,toolbar=no,location=no,status=no`,
     );
@@ -308,19 +308,39 @@
   };
 
   const launchPopup = () => {
-    popup = openTaskWindow();
-    if (!popup) {
-      appendLog('t-out', '→ popup      blocked by the browser · opening the task page in this tab');
-      location.href = 'taskpop.html?mode=tab&v=11';
+    const rid = state.rid;
+    popup = null;
+    try {
+      popup = openTaskWindow();
+    } catch (err) {
+      popup = null;
+      appendLog('t-dim', `  popup error: ${err && err.message ? err.message : err}`);
+    }
+    if (!popup || popup.closed) {
+      appendLog('t-out', '\u2192 popup      blocked by the browser \u00b7 opening the task page in this tab');
+      location.href = 'taskpop.html?mode=tab&v=13';
       return;
     }
-    appendLog('t-out', '→ popup      VPLink task window opened');
-    appendLog('t-dim', '  press "Start test" in the popup → verify → come back');
-    const rid = state.rid;
-    setTimeout(() => {
-      if (state.rid !== rid || state.token) return;
-      appendLog('t-dim', '  no reply from the popup — if it was closed, press Attach again');
-    }, 20000);
+    appendLog('t-out', '\u2192 popup      VPLink task window opened');
+    appendLog('t-dim', '  press "Start test" in the popup \u2192 verify \u2192 come back');
+    let ticks = 0;
+    const tick = setInterval(() => {
+      if (state.rid !== rid || state.token || state.attached) { clearInterval(tick); return; }
+      ticks += 1;
+      try {
+        if (popup && popup.closed) {
+          clearInterval(tick);
+          appendLog('t-dim', '  task window closed with no reply - press Attach again');
+          setChip('error', 'failed');
+          setBusy(false);
+          return;
+        }
+      } catch (e) { /* popup gone */ }
+      if (ticks >= 20) {
+        clearInterval(tick);
+        appendLog('t-dim', '  no reply from the popup - if it was closed, press Attach again');
+      }
+    }, 1000);
   };
 
   /* --------------------------------------------------------- attach result */
@@ -426,8 +446,9 @@
     if (d.type === 'dz-task' && d.token) { onTask(d); return; }
     if (d.type === 'dz-completed' && d.token && d.token === state.token) { attachNow(); return; }
     if (d.type === 'dz-failed') {
-      appendLog('t-err', `✗ ${d.error || 'task failed'}`);
+      appendLog('t-err', `\u2717 ${d.error || 'task failed'}`);
       setChip('error', 'failed');
+      setBusy(false);
       return;
     }
   });
@@ -520,19 +541,25 @@
             return;
           }
           appendLog('t-dim', '  task still pending — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=11';
+          location.href = 'taskpop.html?mode=tab&v=13';
         })
         .catch(() => {
           if (state.rid !== rid) return;
           appendLog('t-dim', '  task check failed — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=11';
+          location.href = 'taskpop.html?mode=tab&v=13';
         });
       return;
     }
 
     /* ---- Flow A: popup window with the VPLink task steps ---- */
-    launchPopup();
-    setBusy(false);
+    try {
+      launchPopup();
+    } catch (err) {
+      appendLog('t-dim', `  task window failed: ${err && err.message ? err.message : err}`);
+      setChip('error', 'failed');
+    } finally {
+      setBusy(false);
+    }
   });
 
   /* ------------------------------------------------------------------- year */
