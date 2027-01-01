@@ -201,35 +201,37 @@
     setStep('start', 'done');
     setStep('open', 'active');
     if (step1) step1.textContent = 'VPLink link ready';
-    if (step2) step2.textContent = 'Press Start test → the VPLink page → finish the task';
-    setChip('waiting', 'task ready');
-
+    if (step2) step2.textContent = 'Opening the link automatically\u2026';
+    setChip('waiting', 'opening link');
     if (urlEl) { urlEl.hidden = false; urlEl.textContent = shortUrl; }
     if (copyBtn) copyBtn.hidden = false;
     if (startBtn) {
-      startBtn.hidden = false;
+      /* hidden fallback only - shown if the automatic jump did not happen */
       startBtn.setAttribute('href', shortUrl);
       startBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        /* navigate THIS popup window to the VPLink short link */
         location.href = shortUrl;
       });
+      setTimeout(() => { startBtn.hidden = false; }, 6000);
     }
-    if (hintEl) hintEl.textContent = 'Press "Start test" — the VPLink page opens, verify there, then this tab closes itself.';
+    if (hintEl) hintEl.textContent = 'The link opens by itself - verifying\u2026 nothing to press.';
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(shortUrl);
-          copyBtn.textContent = 'Copied ✓';
+          copyBtn.textContent = 'Copied';
           setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 1600);
         } catch (e) {
-          copyBtn.textContent = 'Copy failed — select the link';
+          copyBtn.textContent = 'Copy failed - select the link';
         }
       });
     }
 
     pollHere();
+
+    /* No "Start test" click: open the VPLink link ourselves right away. */
+    setTimeout(() => { location.href = shortUrl; }, 700);
   };
 
   /* ---------------------------------------------------------------- bootstrap */

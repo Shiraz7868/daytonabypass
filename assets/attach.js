@@ -1,14 +1,13 @@
 /* ==========================================================================
    Dayzero — attach page behaviour (own Daytona API key + one Daytona SSH line + VPLink popup window)
 
-   Flow A (popup window, default):
-     Attach click -> window.open('taskpop.html') synchronously (popup window with 3 steps)
-       popup: POST /v1/task?action=start -> { token, shortUrl } -> postMessage 'dz-task' to this page
-       popup: "Start test" -> vplink.in -> task.html?t=<token> -> POST /v1/task?action=complete
-              -> "go back to your old page" -> window.close()
+   Flow A (default - zero clicks):
+     Attach click -> window.open('taskpop.html') synchronously (a new TAB in this window)
+       tab: POST /v1/task?action=start -> { token, shortUrl } -> postMessage 'dz-task' to this page
+       tab: opens shortUrl by itself -> vplink.in -> task.html?t=<token> -> POST /v1/task?action=complete
+            -> tells this page -> the tab closes itself
      this page: GET /v1/task?action=status every 2.5s -> completed -> POST /v1/attach { ssh, task }
-                -> terminal shows attach output + keepalive armed in vps
-
+                -> terminal shows attach output + keepalive armed in vps (unlimited)
    Flow B (?t=<token>, personal link): the task is already verified -> attach straight away.
    ========================================================================== */
 (() => {
@@ -282,7 +281,7 @@
   const openTaskWindow = () => {
     /* No window-features string -> the browser opens a normal NEW TAB in this window
        instead of a popup window (popups get blocked or lost behind the browser). */
-    return window.open('taskpop.html?v=14', 'dayzeroTask');
+    return window.open('taskpop.html?v=15', 'dayzeroTask');
   };
 
   const sendPayload = () => {
@@ -309,12 +308,12 @@
       appendLog('t-dim', `  task tab error: ${err && err.message ? err.message : err}`);
     }
     if (!popup || popup.closed) {
-      appendLog('t-out', '\u2192 task tab   blocked by the browser \u00b7 opening the task page in this tab');
-      location.href = 'taskpop.html?mode=tab&v=14';
+      appendLog('t-out', '\u2192 task tab   blocked by the browser - opening the task page in this tab');
+      location.href = 'taskpop.html?mode=tab&v=15';
       return;
     }
-    appendLog('t-out', '\u2192 task tab   VPLink task tab opened');
-    appendLog('t-dim', '  press "Start test" in the new tab \u2192 verify \u2192 come back');
+    appendLog('t-out', '\u2192 task tab   VPLink task tab opened - link verifies by itself');
+    appendLog('t-dim', '  link verifies by itself \u2192 attach + unlimited keepalive start automatically');
     let ticks = 0;
     const tick = setInterval(() => {
       if (state.rid !== rid || state.token || state.attached) { clearInterval(tick); return; }
@@ -533,12 +532,12 @@
             return;
           }
           appendLog('t-dim', '  task still pending — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=14';
+          location.href = 'taskpop.html?mode=tab&v=15';
         })
         .catch(() => {
           if (state.rid !== rid) return;
           appendLog('t-dim', '  task check failed — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=14';
+          location.href = 'taskpop.html?mode=tab&v=15';
         });
       return;
     }
@@ -554,6 +553,25 @@
     }
   });
 
+  /* Personal-link flow (?t=<token>) = task already verified: reuse the saved key + ssh
+     line from localStorage and attach by itself - nothing to retype, nothing to press. */
+  if (urlToken && form) {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('dz_task_payload') || 'null'); } catch (err) { saved = null; }
+    const fresh = saved && saved.ssh && saved.apiKey && (Date.now() - Number(saved.ts || 0)) < 15 * 60 * 1000;
+    if (fresh) {
+      const ki = $('#apiKey');
+      const si = $('#sshLine');
+      if (ki) ki.value = saved.apiKey;
+      if (si) si.value = saved.ssh;
+      appendLog('t-dim', '  saved key + ssh line found - attaching by itself');
+      setTimeout(() => {
+        try { form.requestSubmit(); } catch (err) {
+          try { form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } catch (e2) { /* ignore */ }
+        }
+      }, 300);
+    }
+  }
   /* ------------------------------------------------------------------- year */
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

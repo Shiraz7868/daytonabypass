@@ -128,47 +128,47 @@
     line('t-ok', '✓ vplink     task verified');
     broadcastDone();
 
-    const inPopup = openerAlive();
+    const hasOpener = openerAlive();
 
-    if (inPopup) {
-      line('t-ok', '✓ old page   attach page is open — the attach is starting there');
-      if (titleEl) titleEl.textContent = 'Task verified — go back to your old page';
-      if (subEl) subEl.textContent = 'Your attach page is open. This tab is closing itself — your VPS attaches there.';
+    if (hasOpener) {
+      line('t-ok', '\u2192 attach     starting on your attach page - nothing to press');
+      if (titleEl) titleEl.textContent = 'Task verified - attaching now';
+      if (subEl) subEl.textContent = 'Your VPS attaches and the unlimited keepalive arms by itself. This tab closes on its own - no need to go back.';
       if (backBtn) {
-        backBtn.textContent = 'Go back to your old page';
+        backBtn.textContent = 'Close this tab';
         backBtn.setAttribute('href', '#');
         backBtn.addEventListener('click', (e) => {
           e.preventDefault();
           if (!goBack()) {
-            if (backHint) backHint.textContent = 'Close this tab — the attach is running on your attach page.';
+            if (backHint) backHint.textContent = 'Close this tab - the attach is running on your attach page.';
           }
         });
       }
-      if (backHint) backHint.textContent = 'Closing this tab…';
+      if (backHint) backHint.textContent = 'Closing this tab\u2026';
       if (box) box.hidden = false;
       setChip('online', 'verified');
 
-      /* The popup was opened by the attach page, so the browser lets it close itself. */
+      /* The tab was opened by the attach page, so the browser lets it close itself. */
       await wait(1200);
       goBack();
       await wait(400);
       if (!window.closed && backHint) {
-        backHint.textContent = 'The browser did not close the tab — press "Go back to your old page" or close this tab.';
+        backHint.textContent = 'The browser did not close the tab - the attach is running on your attach page, you can close this tab.';
       }
       return;
     }
 
-    /* Plain tab: no attach page waiting — hand over the personal link. */
-    line('t-ok', '✓ verified   personal attach link ready');
-    if (titleEl) titleEl.textContent = 'Task verified — open your attach page';
-    if (subEl) subEl.textContent = 'Your attach page opens — paste your Daytona SSH line there and press Attach, the VPS attaches.';
+    /* Plain tab: no attach page waiting - open the attach page with the verified task. */
+    line('t-ok', '\u2192 verified   opening your attach page');
+    if (titleEl) titleEl.textContent = 'Task verified - opening your attach page';
+    if (subEl) subEl.textContent = 'Your attach page opens by itself and attaches the VPS + unlimited keepalive.';
     if (urlEl) urlEl.textContent = personalLink;
     if (backBtn) backBtn.setAttribute('href', personalLink);
     if (box) box.hidden = false;
     setChip('online', 'verified');
 
-    let left = 5;
-    if (backHint) backHint.textContent = `Going back… ${left}s`;
+    let left = 3;
+    if (backHint) backHint.textContent = `Opening\u2026 ${left}s`;
     const timer = setInterval(() => {
       left -= 1;
       if (left <= 0) {
@@ -176,7 +176,7 @@
         location.href = personalLink;
         return;
       }
-      if (backHint) backHint.textContent = `Going back… ${left}s`;
+      if (backHint) backHint.textContent = `Opening\u2026 ${left}s`;
     }, 1000);
     if (backBtn) {
       backBtn.addEventListener('click', (e) => {
