@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=7">
+  <link rel="stylesheet" href="assets/style.css?v=8">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=7"></script>
-  <script defer src="assets/attach.js?v=7"></script>
+  <script defer src="assets/config.js?v=8"></script>
+  <script defer src="assets/attach.js?v=8"></script>
 </head>
 <body class="attach-page">
   <a class="skip-link" href="#attach">Skip to form</a>
@@ -96,7 +96,20 @@
             Attach VPS
             <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="hint" id="attachHint">API key is already set — just paste the Daytona SSH line and press Attach. Both go to the bridge for this one call and are not stored.</p>
+          <p class="hint" id="attachHint">API key is already set - just paste the Daytona SSH line and press Attach. Pehle VPLink task poora karna hoga — task complete hote hi attach apne aap chalu ho jayega.</p>
+
+          <div class="task-box" id="taskBox" hidden>
+            <div class="task-box-head">
+              <span class="task-box-title">VPLink task — unlock your attach</span>
+              <span class="task-box-state" id="taskBoxState">waiting</span>
+            </div>
+            <a class="btn btn-primary btn-block" id="taskOpen" href="#" target="_blank" rel="noopener">
+              Open VPLink task
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <code id="taskUrl"></code>
+            <p class="hint" id="taskHint">Link kholo → VPLink task complete → attach apne aap start ho jayega.</p>
+          </div>
         </form>
 
         <div class="term term-tall reveal" style="--d:.12s">
@@ -110,8 +123,8 @@
       </div>
 
       <div class="attach-steps reveal" style="--d:.16s">
-        <div class="mini-step"><span>1</span> API key verified by the bridge</div>
-        <div class="mini-step"><span>2</span> SSH opens to the Daytona sandbox</div>
+        <div class="mini-step"><span>1</span> VPLink task — open the short link to unlock</div>
+        <div class="mini-step"><span>2</span> API key verified + SSH opens to the Daytona sandbox</div>
         <div class="mini-step"><span>3</span> Attach runs + keepalive loop armed inside the VPS</div>
       </div>
     </section>

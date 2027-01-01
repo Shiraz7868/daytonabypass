@@ -10,11 +10,15 @@ then POSTs to the bridge when `apiBase` is set in `assets/config.js`.
 website/
 ├── index.html          # landing (hero, how it works, features, faq, cta)
 ├── attach.html         # Attach VPS page (API key + Daytona SSH line + live bridge output)
+├── task.html           # VPLink task page -> hands out the personal attach link
+├── api/v1/attach.js    # Vercel proxy -> bridge /v1/attach
+├── api/v1/task.js      # Vercel proxy -> bridge /v1/task (start / status / complete)
 ├── assets/
 │   ├── style.css       # full design system + animations
 │   ├── config.js       # runtime config: apiBase (bridge URL)
 │   ├── main.js         # landing behaviour
-│   └── attach.js       # attach form + bridge call
+│   ├── task.js         # task.html behaviour (marks the VPLink task complete)
+│   └── attach.js       # attach form + VPLink task poll + bridge call
 ├── bridge/             # Wispbyte server files (index.js, attach.sh, package.json, config.json)
 ├── vercel.json         # security + cache headers
 └── README.md
@@ -93,8 +97,46 @@ inside the username is the credential). Response:
 { "ok": true, "id": "vps-7f3a", "status": "online", "exitCode": 0, "output": "…" }
 ```
 
-Bridge behaviour: open SSH → run the attach command once → close session. No loop, no daemon,
-no agent left on the VPS.
+Bridge behaviour: open SSH -> run the attach command once -> install and start the in-VPS
+keepalive loop (`/usr/local/bin/dayzero-keepalive.sh`, `setsid nohup`, log
+`/var/log/dayzero-keepalive.log`) -> close session. The loop lives inside the sandbox and
+resets the Daytona timeout every 4 minutes for as long as the box runs.
+
+## VPLink task gate (unlock flow)
+
+Every attach must pass a VPLink task first. Flow:
+
+1. `attach.html` -> **Attach VPS** -> `POST /api/v1/task?action=start` (body `{ "ssh": "..." }`).
+2. Bridge calls `https://vplink.in/api?api=<token>&url=<publicSite>/task.html?t=<token>&alias=dz<8>`
+   and returns `{ ok, token, shortUrl, expiresInSec }`. The page shows the short link.
+3. The user opens the short link -> lands on `task.html?t=<token>` -> `assets/task.js` posts
+   `POST /api/v1/task?action=complete { token }` -> the task is marked complete and the page
+   hands out the personal link `attach.html?t=<token>`.
+4. `attach.html` polls `GET /api/v1/task?action=status&token=...` until `completed`, then calls
+   `POST /api/v1/attach { ssh, task: <token> }`. Opened with `?t=<token>` (personal link) the
+   attach happens straight away; an expired/used token just starts a fresh VPLink task.
+5. A completed task is single-use: the bridge marks it `used` after the attach succeeds.
+
+Bridge endpoints (`?action=` shape; the `/v1/task/start|status|complete` paths do the same):
+
+| Method | Path                                     | Purpose                                    |
+|--------|------------------------------------------|--------------------------------------------|
+| POST   | `/v1/task?action=start`                  | Create a task + VPLink short link          |
+| GET    | `/v1/task?action=status&token=`          | `pending` / `completed` / `used`           |
+| POST   | `/v1/task?action=complete`               | Mark a task complete (called by task.html) |
+| POST   | `/v1/attach`                             | Body adds `"task": "<token>"`              |
+
+`POST /v1/attach` body:
+
+```json
+{ "ssh": "ssh -p 2222 sbx_HgXn.#eyJ.@ssh.pdx-1.us-west.daytona.com", "task": "<task token>" }
+```
+
+Response adds `keepalive: { mode: "in-vps", intervalSec: 240, timeoutSec: 300 }` and the bridge
+installs `/usr/local/bin/dayzero-keepalive.sh` inside the sandbox. Every 4 minutes that in-VPS
+loop PATCHes the sandbox lifecycle policy back to a 300 s timeout, so Daytona never pauses the box.
+
+If `requireTask` is `false` in `bridge/config.json` the task gate is skipped (plain attach).
 
 ## Rename the brand
 

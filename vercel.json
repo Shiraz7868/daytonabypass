@@ -3,6 +3,9 @@
   "functions": {
     "api/v1/attach.js": {
       "maxDuration": 60
+    },
+    "api/v1/task.js": {
+      "maxDuration": 60
     }
   },
   "headers": [

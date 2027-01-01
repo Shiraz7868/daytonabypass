@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unlock — Dayzero</title>
+  <meta name="description" content="VPLink task complete — unlock your personal Dayzero link.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <script defer src="assets/config.js?v=8"></script>
+  <script defer src="assets/task.js?v=8"></script>
+</head>
+<body class="attach-page">
+  <a class="skip-link" href="#task">Skip to task</a>
+
+  <div class="aurora" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+  <div class="gridlines" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="index.html" aria-label="Dayzero — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      </span>
+      <span class="brand-name">Dayzero</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="attach.html">Attach</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="index.html">Home</a>
+      <a class="btn btn-primary btn-sm" href="attach.html">Attach VPS</a>
+    </div>
+  </header>
+
+  <main class="attach-main">
+    <section class="attach-hero">
+      <div class="wrap">
+        <span class="badge reveal"><span class="dot"></span> vplink task · unlock</span>
+        <h1 class="reveal" style="--d:.06s">Unlocking your <span class="grad">link.</span></h1>
+        <p class="lead reveal" style="--d:.12s">
+          VPLink task verify ho raha hai. Page apna aap check karega — yahin ruko, phir
+          aapka personal link mil jayega.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap attach-section" id="task">
+      <div class="term term-tall reveal" style="--d:.05s;max-width:760px">
+        <div class="term-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term-title">vplink — task</span>
+          <span class="term-chip" id="taskState" data-state="connecting">checking</span>
+        </div>
+        <pre class="term-body" id="taskLog" aria-live="polite">Verifying VPLink task…</pre>
+      </div>
+
+      <div class="card form-card reveal" id="taskLink" style="--d:.1s;max-width:760px;margin-top:18px;padding:24px" hidden>
+        <div class="form-block" style="margin:0">
+          <span class="block-n">✓</span>
+          <div>
+            <h2 class="block-title">Aapka personal link</h2>
+            <p class="block-sub">Yeh aapka link hai — isay kholo, VPS attach hoga aur unlimited chalega.</p>
+          </div>
+        </div>
+        <a class="btn btn-primary btn-lg" id="taskOpen" href="attach.html">
+          Open my link
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <code id="taskUrl" style="word-break:break-all;font-size:0.78rem"></code>
+        <p class="hint">Link 30 minute tak valid hai · ek VPLink task = ek VPS attach + unlimited keepalive.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
+        <span>© <span id="year">2027</span> Dayzero — Daytona bypass bridge.</span>
+        <span>vplink task · personal link · unlimited runtime</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
