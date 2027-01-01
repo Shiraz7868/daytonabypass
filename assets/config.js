@@ -10,5 +10,5 @@
 window.DAYZERO_CONFIG = {
   apiBase: "/api",
   apiBaseFallback: "http://78.154.103.29:15186",
-  apiKey: "dz_live_082016dc43b7039a7de79d1ba25501e4",
+  apiKey: "",
 };
