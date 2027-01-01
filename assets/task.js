@@ -99,12 +99,11 @@
     for (const base of ordered) {
       for (let attempt = 1; attempt <= ATTEMPTS && !res; attempt += 1) {
         try {
+          const headers = { 'Content-Type': 'application/json' };
+          if (cfg.apiKey) headers.Authorization = `Bearer ${cfg.apiKey}`;
           const r = await fetch(`${base}/v1/task?action=complete`, {
             method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${cfg.apiKey || ''}`,
-              'Content-Type': 'application/json',
-            },
+            headers,
             body: JSON.stringify({ token }),
           });
           const ct = r.headers.get('content-type') || '';
