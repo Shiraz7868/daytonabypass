@@ -1341,3 +1341,125 @@ code {
 }
 
 .modal .hint { margin: 0; }
+/* --------------------------------------------------------------------------
+   VPLink task popup window (taskpop.html) — 3 numbered steps
+   -------------------------------------------------------------------------- */
+
+.popup-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.popup-main {
+  position: relative;
+  z-index: 2;
+  width: min(480px, 100%);
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(14, 20, 32, 0.97), rgba(8, 11, 18, 0.97));
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.55);
+}
+
+.popup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.popup-head .brand { text-decoration: none; }
+.popup-head .term-chip { margin-left: 0; }
+.term-chip[data-state="waiting"] { color: #ffd98a; border-color: rgba(255, 217, 138, 0.35); background: rgba(255, 217, 138, 0.08); }
+
+.popup-title {
+  margin: 0;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.popup-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.pop-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pop-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 11px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.015);
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.pop-steps li.active,
+.pop-steps li.done,
+.pop-steps li.error { opacity: 1; }
+.pop-steps li.active { border-color: rgba(255, 217, 138, 0.4); }
+.pop-steps li.done { border-color: rgba(99, 245, 194, 0.35); }
+.pop-steps li.error { border-color: rgba(255, 122, 182, 0.4); }
+
+.ps-n {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.03);
+}
+.pop-steps li.active .ps-n { border-color: #f5c163; color: #ffd98a; background: rgba(245, 193, 99, 0.14); }
+.pop-steps li.done .ps-n { border-color: var(--mint); color: #06251c; background: var(--mint); }
+
+.pop-steps b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.pop-steps em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--dim);
+  word-break: break-word;
+}
+
+.popup-main code {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.38);
+  color: var(--muted);
+  font-size: 0.76rem;
+  word-break: break-all;
+}
+.popup-main code[hidden] { display: none; }
+.popup-main .hint { margin: 0; }
+.popup-main .btn { text-decoration: none; }
