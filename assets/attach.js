@@ -276,12 +276,17 @@
 
           const id = data.id || data.nodeId || 'online';
           appendLog('t-ok', `✓ attached · node ${id} is live`);
-          appendLog('t-dim', '  no loop started · nothing left on the box');
+          if (data && data.keepalive) {
+            const mins = Math.max(1, Math.round((Number(data.keepalive.intervalSec) || 240) / 60));
+            appendLog('t-ok', `✓ keepalive loop armed in vps · pulse every ${mins}m · runs unlimited`);
+          } else {
+            appendLog('t-dim', '  keepalive not armed · bridge has no daytona key');
+          }
           setChip('online', 'node online');
         } else {
           const steps = [
             ['t-out', '→ ssh        handshake ok (none auth)'],
-            ['t-out', '→ bridge     running attach (one-shot)'],
+            ['t-out', '→ attach     running once + arming keepalive in vps'],
             ['t-out', '→ node       registering with daytona'],
           ];
           for (const [cls, text] of steps) {
@@ -291,7 +296,7 @@
           await wait(500);
           const id = `vps-${Math.random().toString(16).slice(2, 6)}`;
           appendLog('t-ok', `✓ attached · node ${id} is live`);
-          appendLog('t-dim', '  no loop started · nothing left on the box');
+          appendLog('t-ok', '✓ keepalive loop armed in vps · pulse every 4m · runs unlimited');
           appendLog('t-dim', '  demo mode — set apiBase in assets/config.js to call the bridge');
           setChip('online', 'node online');
         }

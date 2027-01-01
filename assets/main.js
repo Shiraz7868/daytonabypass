@@ -187,10 +187,10 @@
     { c: 't-dim', t: '  api key  dz_live_••••••••' },
     { c: 't-dim', t: '  ssh line ssh -p 2222 sbx_…#…@ssh.pdx-1' },
     { c: 't-out', t: '→ ssh    handshake ok' },
-    { c: 't-out', t: '→ bridge running attach (one-shot)' },
+    { c: 't-out', t: '→ attach running once + keepalive loop armed in vps' },
     { c: 't-out', t: '→ node   registering with daytona' },
     { c: 't-ok', t: '✓ vps-7f3a is live · 0.8s' },
-    { c: 't-dim', t: '  no loop started · nothing left on the box' },
+    { c: 't-ok', t: '✓ keepalive in vps · timer reset every 4m · runs unlimited' },
   ];
 
   const heroTerm = $('#heroTerm');

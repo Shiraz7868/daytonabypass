@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dayzero — Daytona, without the limits</title>
-  <meta name="description" content="Attach any VPS to Daytona in seconds. Paste your API key and the Daytona SSH one-liner — no loops or agents left on your server.">
+  <meta name="description" content="Attach any VPS to Daytona in seconds. Paste your API key and the Daytona SSH one-liner — the keepalive loop runs inside your VPS so it stays up unlimited.">
   <meta name="theme-color" content="#05060a">
   <meta property="og:title" content="Dayzero — Daytona, without the limits">
-  <meta property="og:description" content="Paste your API key and the Daytona SSH line. The bridge runs the attach command once. Your box joins Daytona as a live node — no loops left behind.">
+  <meta property="og:description" content="Paste your API key and the Daytona SSH line. The bridge runs the attach command and arms the keepalive loop inside your box — it stays live unlimited.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=6"></script>
-  <script defer src="assets/main.js?v=6"></script>
+  <script defer src="assets/config.js?v=7"></script>
+  <script defer src="assets/main.js?v=7"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -61,7 +61,7 @@
           <h1 class="reveal" style="--d:.06s">Daytona,<br><span class="grad">without the limits.</span></h1>
           <p class="lead reveal" style="--d:.12s">
             Paste your API key and the Daytona SSH line — the bridge runs the attach command
-            for you and your box joins Daytona as a live node. <strong>No loops. Nothing left behind.</strong>
+            and arms the keepalive loop inside your VPS. <strong>Runs unlimited. Never hits the 5-minute pause.</strong>
           </p>
           <div class="hero-cta reveal" style="--d:.18s">
             <a class="btn btn-primary btn-lg" href="attach.html">
@@ -81,8 +81,8 @@
               <dd><span data-count="60" data-suffix="s">60s</span></dd>
             </div>
             <div class="stat">
-              <dt>Loops left on your VPS</dt>
-              <dd><span data-count="0">0</span></dd>
+              <dt>Keepalive pulse</dt>
+              <dd><span data-count="4" data-suffix="m">4m</span></dd>
             </div>
           </dl>
         </div>
@@ -98,10 +98,10 @@
   api key  dz_live_••••••••
   ssh line ssh -p 2222 sbx_…#…@ssh.pdx-1
 → ssh    handshake ok
-→ bridge running attach (one-shot)
+→ attach running once + keepalive loop armed in vps
 → node   registering with daytona
 ✓ vps-7f3a is live · 0.8s
-  no loop started · nothing left on the box</pre>
+✓ keepalive in vps · timer reset every 4m · runs unlimited</pre>
           </div>
         </div>
       </div>
@@ -115,16 +115,16 @@
         <span class="strip-item">Fast attach</span>
         <span class="strip-item">One command</span>
         <span class="strip-item">API key auth</span>
-        <span class="strip-item">One-shot</span>
-        <span class="strip-item">No loops</span>
+        <span class="strip-item">In-VPS keepalive</span>
+        <span class="strip-item">Runs unlimited</span>
         <span class="strip-item">Daytona</span>
         <span class="strip-item">SSH keys</span>
         <span class="strip-item">Live bridge</span>
         <span class="strip-item">Fast attach</span>
         <span class="strip-item">One command</span>
         <span class="strip-item">API key auth</span>
-        <span class="strip-item">One-shot</span>
-        <span class="strip-item">No loops</span>
+        <span class="strip-item">In-VPS keepalive</span>
+        <span class="strip-item">Runs unlimited</span>
         <span class="strip-item">Daytona</span>
       </div>
     </div>
@@ -156,8 +156,8 @@
           <article class="card step spot reveal" style="--d:.19s">
             <span class="step-n">03</span>
             <h3>Daytona picks up the node</h3>
-            <p>Your VPS registers as a live node and the bridge disconnects. No loop, no agent left running.</p>
-            <span class="step-tag">node online · 0 loops</span>
+            <p>The bridge arms the keepalive loop inside your VPS and disconnects. The loop resets the sandbox timer every 4 minutes — the box stays running.</p>
+            <span class="step-tag">node online · keepalive armed</span>
           </article>
         </div>
       </div>
@@ -169,7 +169,7 @@
         <header class="sec-head reveal">
           <span class="eyebrow">Features</span>
           <h2>Built to stay <span class="grad">out of your way.</span></h2>
-          <p>Everything you need to attach a box — nothing that keeps running after.</p>
+          <p>Everything you need to attach a box — and keep it running.</p>
         </header>
 
         <div class="bento">
@@ -177,8 +177,8 @@
             <span class="ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
             </span>
-            <h3>One-shot SSH attach</h3>
-            <p>Paste your API key and the Daytona SSH command. The bridge connects once, runs the attach command and closes the session.</p>
+            <h3>Attach + in-VPS keepalive</h3>
+            <p>Paste your API key and the Daytona SSH command. The bridge connects, runs the attach command, arms the keepalive loop inside your VPS and closes the session.</p>
           </article>
 
           <article class="card spot reveal" style="--d:.1s">
@@ -201,8 +201,8 @@
             <span class="ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><path d="M3 3l18 18"/></svg>
             </span>
-            <h3>Zero loop overhead</h3>
-            <p>No keepalive loop, no cron, no daemon. Nothing stays running on your VPS after the attach.</p>
+            <h3>Unlimited runtime</h3>
+            <p>The keepalive loop runs inside your VPS and resets the 5-minute sandbox timer every 4 minutes — your box never pauses.</p>
           </article>
 
           <article class="card spot reveal" style="--d:.25s">
@@ -238,7 +238,7 @@
               Does anything keep running on my VPS?
               <span class="plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-a"><div><p>No. There is no keep-alive loop and no background daemon. The attach command runs once and exits, then the SSH session closes.</p></div></div>
+            <div class="faq-a"><div><p>Yes — one small script inside the VPS, <code>/usr/local/bin/dayzero-keepalive.sh</code>. Every 4 minutes it restarts the sandbox timeout (5 minutes) so Daytona never pauses your box. Stop it any time with <code>pkill -f dayzero-keepalive</code>.</p></div></div>
           </div>
 
           <div class="faq-item">
@@ -280,7 +280,7 @@
     <section class="wrap">
       <div class="cta-band reveal">
         <h2>Your VPS is one command <span class="grad">from live.</span></h2>
-        <p>Paste the host, let the bridge do the rest. No loops, no leftovers — just a node online.</p>
+        <p>Paste the host, let the bridge do the rest. Keepalive armed inside your VPS — a node that stays online.</p>
         <a class="btn btn-primary btn-lg" href="attach.html">
           Attach a VPS
           <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -320,7 +320,7 @@
 
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Dayzero — Daytona bypass bridge.</span>
-        <span>fast attach · no loops · nothing left behind</span>
+        <span>fast attach · keepalive in vps · runs unlimited</span>
       </div>
     </div>
   </footer>
