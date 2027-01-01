@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attach VPS - Dayzero</title>
-  <meta name="description" content="Attach a VPS to Daytona in one step. Paste your API key and the Daytona SSH one-liner - verify the VPLink task, and the bridge attaches the box and arms the keepalive loop inside your VPS.">
+  <meta name="description" content="Attach a VPS to Daytona in one step. Paste your own Daytona API key and the Daytona SSH one-liner - verify the VPLink task, and the bridge attaches the box and arms the keepalive loop inside your VPS.">
   <meta name="theme-color" content="#05060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=11">
+  <link rel="stylesheet" href="assets/style.css?v=12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=11"></script>
-  <script defer src="assets/attach.js?v=11"></script>
+  <script defer src="assets/config.js?v=12"></script>
+  <script defer src="assets/attach.js?v=12"></script>
 </head>
 <body class="attach-page">
   <a class="skip-link" href="#attach">Skip to form</a>
@@ -54,7 +54,7 @@
         <span class="badge reveal"><span class="dot"></span> in-vps keepalive · runs unlimited</span>
         <h1 class="reveal" style="--d:.06s">Attach your <span class="grad">VPS.</span></h1>
         <p class="lead reveal" style="--d:.12s">
-          Paste your API key and the Daytona SSH one-liner, then verify the VPLink task — bridge
+          Paste your own Daytona API key and the Daytona SSH one-liner, then verify the VPLink task — bridge
           connects, the attach runs, and the keepalive loop is armed inside your VPS.
         </p>
       </div>
@@ -66,14 +66,14 @@
           <div class="form-block">
             <span class="block-n">01</span>
             <div>
-              <h2 class="block-title">API key</h2>
-              <p class="block-sub">Your Dayzero key - starts with <code>dz_live_</code>.</p>
+              <h2 class="block-title">Daytona API key</h2>
+              <p class="block-sub">Your own Daytona key - create one in your Daytona dashboard. Starts with <code>dtn_</code>.</p>
             </div>
           </div>
 
           <div class="field">
-            <label for="apiKey">API Key <span>required</span></label>
-            <input id="apiKey" name="apiKey" type="password" placeholder="dz_live_" autocomplete="off" spellcheck="false" autocapitalize="off">
+            <label for="apiKey">Daytona API Key <span>required</span></label>
+            <input id="apiKey" name="apiKey" type="password" placeholder="dtn_..." autocomplete="off" spellcheck="false" autocapitalize="off">
           </div>
 
           <div class="form-sep" aria-hidden="true"><span>Daytona SSH</span></div>
@@ -95,7 +95,7 @@
             Attach VPS
             <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="hint" id="attachHint">Paste your API key and the Daytona SSH line, then press Attach. A new popup window opens with the 3 VPLink task steps: press "Start test", verify, the popup closes itself and the attach runs.</p>
+          <p class="hint" id="attachHint">Paste your own Daytona API key and the Daytona SSH line, then press Attach. A new popup window opens with the 3 VPLink task steps: press "Start test", verify, the popup closes itself and the attach runs.</p>
         </form>
 
         <div class="term term-tall reveal" style="--d:.12s">
@@ -104,7 +104,7 @@
             <span class="term-title">bridge - output</span>
             <span class="term-chip" id="nodeState" data-state="idle">idle</span>
           </div>
-          <pre class="term-body" id="attachLog" aria-live="polite">Idle - paste your API key and the Daytona SSH line, then press "Attach VPS".</pre>
+          <pre class="term-body" id="attachLog" aria-live="polite">Idle - paste your Daytona API key and the Daytona SSH line, then press "Attach VPS".</pre>
         </div>
       </div>
 

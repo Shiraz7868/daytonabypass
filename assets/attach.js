@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dayzero — attach page behaviour (API key + one Daytona SSH line + VPLink popup window)
+   Dayzero — attach page behaviour (own Daytona API key + one Daytona SSH line + VPLink popup window)
 
    Flow A (popup window, default):
      Attach click -> window.open('taskpop.html') synchronously (popup window with 3 steps)
@@ -183,7 +183,7 @@
     return marks.length ? marks.join(' + ') : '4:00 + 1:00';
   };
 
-  /* Pre-fill the API key from config.js so only the SSH line has to be pasted. */
+  /* Optional pre-fill from config.js - apiKey is empty by default, every user pastes their own Daytona key. */
   const apiKeyInput = $('#apiKey');
   if (apiKeyInput && !apiKeyInput.value && cfg.apiKey) {
     apiKeyInput.value = cfg.apiKey;
@@ -287,7 +287,7 @@
     const left = Math.max(0, Math.round((sw - w) / 2));
     const top = Math.max(0, Math.round((sh - h) / 2));
     return window.open(
-      'taskpop.html?v=11',
+      'taskpop.html?v=12',
       'dayzeroTask',
       `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,menubar=no,toolbar=no,location=no,status=no`,
     );
@@ -469,7 +469,7 @@
     state.attached = false;
 
     if (!apiKey) {
-      appendLog('t-err', '✗ API key is required');
+      appendLog('t-err', '✗ Daytona API key is required');
       setChip('error', 'failed');
       return;
     }
@@ -484,7 +484,7 @@
       return;
     }
 
-    appendLog('t-ok', '✓ api key    accepted');
+    appendLog('t-ok', '✓ daytona api key accepted');
     appendLog('t-out', `→ ssh line   ${describe(ssh) || 'parsed'}`);
 
     /* Persist the payload so the popup (and the same-tab fallback) can read it. */

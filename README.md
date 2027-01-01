@@ -1,7 +1,7 @@
 # Dayzero — Daytona bypass bridge (website UI)
 
 Static, zero-build front end. Hosted on GitHub, deployed on Vercel.
-`attach.html` is the Attach VPS page: it asks only for the API key and the Daytona SSH one-liner,
+`attach.html` is the Attach VPS page: it asks only for the user's own Daytona API key and the Daytona SSH one-liner,
 then POSTs to the bridge when `apiBase` is set in `assets/config.js`.
 
 ## Files
@@ -9,7 +9,7 @@ then POSTs to the bridge when `apiBase` is set in `assets/config.js`.
 ```
 website/
 ├── index.html          # landing (hero, how it works, features, faq, cta)
-├── attach.html         # Attach VPS page (API key + Daytona SSH line + live bridge output)
+├── attach.html         # Attach VPS page (Daytona API key + Daytona SSH line + live bridge output)
 ├── task.html           # VPLink task page -> hands out the personal attach link
 ├── api/v1/attach.js    # Vercel proxy -> bridge /v1/attach
 ├── api/v1/task.js      # Vercel proxy -> bridge /v1/task (start / status / complete)
@@ -57,7 +57,7 @@ Edit `assets/config.js`:
 window.DAYZERO_CONFIG = {
   apiBase: "https://daytonabypass.wispbyte.app",
   apiBaseFallback: "http://78.154.103.29:15186",
-  apiKey: "dz_live_…",
+  apiKey: "",
 };
 ```
 
@@ -69,11 +69,11 @@ demo mode (simulated attach, no network).
 
 The Wispbyte server files live in `bridge/` — upload all four (`index.js`, `attach.sh`, `package.json`,
 `config.json`) to the server root and press Start; no env vars needed. See `bridge/README.md`.
-The API key is preset in `bridge/config.json` and pre-filled on the Attach page via `assets/config.js`.
+Every user pastes their OWN Daytona API key (`dtn_...`) on the Attach page - nothing is pre-filled (`assets/config.js` keeps `apiKey` empty). The bridge stores no user key.
 
 ## Bridge contract (what the Wispbyte server should expose)
 
-Base: `<apiBase>` · Auth: `Authorization: Bearer dz_live_…`
+Base: `<apiBase>` · Auth: `Authorization: Bearer <the caller's own Daytona API key (dtn_...)>`
 
 | Method | Path            | Purpose                              |
 |--------|-----------------|--------------------------------------|

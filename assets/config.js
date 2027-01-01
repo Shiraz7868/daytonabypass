@@ -5,7 +5,7 @@
  *          bridge server-side (no browser CORS / CDN challenge / mixed content).
  * apiBaseFallback: direct bridge IP:port - used when the page is opened from disk (file://)
  *          where "/api" does not exist.
- * apiKey:  default key pre-filled on the Attach page - must match bridge/config.json's "apiKey".
+ * apiKey:  empty - every user pastes their own Daytona API key (dtn_...) on the Attach page.
  */
 window.DAYZERO_CONFIG = {
   apiBase: "/api",

@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dayzero — Daytona, without the limits</title>
-  <meta name="description" content="Attach any VPS to Daytona in seconds. Paste your API key and the Daytona SSH one-liner — the keepalive loop runs inside your VPS so it stays up unlimited.">
+  <meta name="description" content="Attach any VPS to Daytona in seconds. Paste your own Daytona API key and the Daytona SSH one-liner — the keepalive loop runs inside your VPS so it stays up unlimited.">
   <meta name="theme-color" content="#05060a">
   <meta property="og:title" content="Dayzero — Daytona, without the limits">
-  <meta property="og:description" content="Paste your API key and the Daytona SSH line. The bridge runs the attach command and arms the keepalive loop inside your box — it stays live unlimited.">
+  <meta property="og:description" content="Paste your own Daytona API key and the Daytona SSH line. The bridge runs the attach command and arms the keepalive loop inside your box — it stays live unlimited.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=11">
+  <link rel="stylesheet" href="assets/style.css?v=12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=11"></script>
-  <script defer src="assets/main.js?v=11"></script>
+  <script defer src="assets/config.js?v=12"></script>
+  <script defer src="assets/main.js?v=12"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -60,7 +60,7 @@
           <span class="badge reveal"><span class="dot"></span> daytona bypass · live bridge · free</span>
           <h1 class="reveal" style="--d:.06s">Daytona,<br><span class="grad">without the limits.</span></h1>
           <p class="lead reveal" style="--d:.12s">
-            Paste your API key and the Daytona SSH line — the bridge runs the attach command
+            Paste your own Daytona API key and the Daytona SSH line — the bridge runs the attach command
             and arms the keepalive loop inside your VPS. <strong>Runs unlimited. Never hits the 5-minute pause.</strong>
           </p>
           <div class="hero-cta reveal" style="--d:.18s">
@@ -95,7 +95,7 @@
               <span class="term-chip">ssh</span>
             </div>
             <pre class="term-body" id="heroTerm" aria-label="Example attach terminal">$ attach vps
-  api key  dz_live_••••••••
+  api key  dtn_...
   ssh line ssh -p 2222 sbx_…#…@ssh.pdx-1
 → ssh    handshake ok
 → attach running once + keepalive loop armed in vps
@@ -142,7 +142,7 @@
           <article class="card step spot reveal" style="--d:.05s">
             <span class="step-n">01</span>
             <h3>Paste two things</h3>
-            <p>Your API key and the Daytona SSH one-liner - exactly as Daytona gives it. Press Attach, open the VPLink task link that appears, and the attach unlocks itself.</p>
+            <p>Your own Daytona API key and the Daytona SSH one-liner - exactly as Daytona gives it. Press Attach, open the VPLink task link that appears, and the attach unlocks itself.</p>
             <span class="step-tag">api key · ssh line</span>
           </article>
 
@@ -178,7 +178,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
             </span>
             <h3>Attach + in-VPS keepalive</h3>
-            <p>Paste your API key and the Daytona SSH command. The bridge connects, runs the attach command, arms the keepalive loop inside your VPS and closes the session.</p>
+            <p>Paste your own Daytona API key and the Daytona SSH command. The bridge connects, runs the attach command, arms the keepalive loop inside your VPS and closes the session.</p>
           </article>
 
           <article class="card spot reveal" style="--d:.1s">
@@ -194,7 +194,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 4 12l4 8M16 4l4 8-4 8"/><path d="M13.5 5l-3 14"/></svg>
             </span>
             <h3>Keyed attach</h3>
-            <p>Every attach call is authenticated with your API key before a single SSH packet leaves the bridge.</p>
+            <p>Every attach call carries your own Daytona API key - the bridge uses it for your sandbox only and never stores it.</p>
           </article>
 
           <article class="card spot reveal" style="--d:.2s">
@@ -210,7 +210,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.3" fill="currentColor" stroke="none"/></svg>
             </span>
             <h3>Nothing stored</h3>
-            <p>The SSH line and API key pass through for the single attach call and are never saved.</p>
+            <p>The SSH line and your Daytona API key pass through for the single attach call and are never saved.</p>
           </article>
         </div>
       </div>
@@ -254,15 +254,15 @@
               What do I paste on the Attach page?
               <span class="plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-a"><div><p>Your API key and the Daytona SSH one-liner — <code>ssh -p 2222 sbx_…#token@ssh.pdx-1.us-west.daytona.com</code> — exactly as Daytona gives it.</p></div></div>
+            <div class="faq-a"><div><p>Your own Daytona API key and the Daytona SSH one-liner — <code>ssh -p 2222 sbx_…#token@ssh.pdx-1.us-west.daytona.com</code> — exactly as Daytona gives it.</p></div></div>
           </div>
 
           <div class="faq-item">
             <button class="faq-q" type="button" aria-expanded="false">
-              Where do I get an API key?
+              Where do I get a Daytona API key?
               <span class="plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-a"><div><p>It is the key configured on your bridge. Keys look like <code>dz_live_…</code> — paste it on the Attach page together with your VPS SSH details.</p></div></div>
+            <div class="faq-a"><div><p>It is your own Daytona API key - create it in your Daytona dashboard (API keys). Keys look like <code>dtn_...</code> — paste it on the Attach page together with your sandbox SSH line.</p></div></div>
           </div>
 
           <div class="faq-item">
