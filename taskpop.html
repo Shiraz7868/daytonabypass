@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VPLink task — Dayzero</title>
-  <meta name="description" content="VPLink task popup — task start, Start test, verify, wapas aao — attach khud chal jayega.">
+  <meta name="description" content="VPLink task popup — task start, Start test, verify, come back — the attach runs by itself.">
   <meta name="theme-color" content="#05060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="stylesheet" href="assets/style.css?v=11">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=10"></script>
-  <script defer src="assets/taskpop.js?v=10"></script>
+  <script defer src="assets/config.js?v=11"></script>
+  <script defer src="assets/taskpop.js?v=11"></script>
 </head>
 <body class="popup-page">
   <div class="aurora" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
@@ -31,20 +31,20 @@
     </div>
 
     <h1 class="popup-title">VPLink task <span class="grad">— 3 steps</span></h1>
-    <p class="popup-sub">Ye window khula rakho. Verify hote hi ye khud band ho jayega aur aapka attach page VPS attach kar dega.</p>
+    <p class="popup-sub">Keep this window open. As soon as the task verifies it closes itself and your attach page attaches the VPS.</p>
 
     <ol class="pop-steps" id="popSteps">
       <li data-step="start">
         <span class="ps-n">1</span>
-        <div><b>Task ready</b><em id="popStep1">VPLink link ban raha hai…</em></div>
+        <div><b>Task ready</b><em id="popStep1">Creating the VPLink link…</em></div>
       </li>
       <li data-step="open">
         <span class="ps-n">2</span>
-        <div><b>Start test — VPLink verify karo</b><em id="popStep2">Neeche button dabao, link khulega, task poora karo.</em></div>
+        <div><b>Start test — verify on VPLink</b><em id="popStep2">Press the button below, the link opens, finish the task.</em></div>
       </li>
       <li data-step="verify">
         <span class="ps-n">3</span>
-        <div><b>Wapas aao — attach khud chalega</b><em id="popStep3">Verify hote hi popup band, attach page pe attach start.</em></div>
+        <div><b>Come back — the attach runs by itself</b><em id="popStep3">Once verified the popup closes and the attach starts on your attach page.</em></div>
       </li>
     </ol>
 
@@ -56,9 +56,9 @@
     <code id="popUrl" hidden></code>
     <button class="btn btn-ghost btn-sm btn-block" id="popCopy" type="button" hidden>Copy link</button>
 
-    <p class="hint" id="popHint">Task start ho raha hai…</p>
+    <p class="hint" id="popHint">Starting the task…</p>
 
-    <a class="btn btn-ghost btn-block" id="popBack" href="attach.html" hidden>Attach page pe wapas jao</a>
+    <a class="btn btn-ghost btn-block" id="popBack" href="attach.html" hidden>Back to the attach page</a>
   </main>
 </body>
 </html>

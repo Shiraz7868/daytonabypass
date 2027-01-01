@@ -287,7 +287,7 @@
     const left = Math.max(0, Math.round((sw - w) / 2));
     const top = Math.max(0, Math.round((sh - h) / 2));
     return window.open(
-      'taskpop.html?v=10',
+      'taskpop.html?v=11',
       'dayzeroTask',
       `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,menubar=no,toolbar=no,location=no,status=no`,
     );
@@ -310,16 +310,16 @@
   const launchPopup = () => {
     popup = openTaskWindow();
     if (!popup) {
-      appendLog('t-out', '→ popup      browser ne block kiya · isi tab me task page khul raha hai');
-      location.href = 'taskpop.html?mode=tab&v=10';
+      appendLog('t-out', '→ popup      blocked by the browser · opening the task page in this tab');
+      location.href = 'taskpop.html?mode=tab&v=11';
       return;
     }
-    appendLog('t-out', '→ popup      VPLink task window khul gaya');
-    appendLog('t-dim', '  popup me "Start test" dabao → verify karo → wapas aao');
+    appendLog('t-out', '→ popup      VPLink task window opened');
+    appendLog('t-dim', '  press "Start test" in the popup → verify → come back');
     const rid = state.rid;
     setTimeout(() => {
       if (state.rid !== rid || state.token) return;
-      appendLog('t-dim', '  popup se jawab nahi aaya — closed ho gaya ho to Attach dobara dabao');
+      appendLog('t-dim', '  no reply from the popup — if it was closed, press Attach again');
     }, 20000);
   };
 
@@ -357,7 +357,7 @@
       const apiErr = (err && err.data && err.data.error) || '';
       if (err && err.http && /already used/i.test(apiErr)) {
         state.attached = true;
-        appendLog('t-ok', '✓ attached · ye task pehle hi attach ho chuka hai');
+        appendLog('t-ok', '✓ attached · this task was already attached');
         setChip('online', 'node online');
         setBusy(false);
         return;
@@ -386,7 +386,7 @@
         st = await callApi(state.apiKey, `/v1/task?action=status&token=${encodeURIComponent(state.token)}`, { method: 'GET', auth: false, label: 'task', quiet: true });
       } catch (err) {
         if (err && err.http && (err.status === 404 || err.status === 410)) {
-          appendLog('t-err', '✗ task link expire ho gaya — Attach dobara dabao');
+          appendLog('t-err', '✗ task link expired — press Attach again');
           setChip('error', 'expired');
           setBusy(false);
           return;
@@ -519,13 +519,13 @@
             setBusy(false);
             return;
           }
-          appendLog('t-dim', '  task abhi pending hai — isi tab me task page khul raha hai');
-          location.href = 'taskpop.html?mode=tab&v=10';
+          appendLog('t-dim', '  task still pending — opening the task page in this tab');
+          location.href = 'taskpop.html?mode=tab&v=11';
         })
         .catch(() => {
           if (state.rid !== rid) return;
-          appendLog('t-dim', '  task check nahi hua — isi tab me task page khul raha hai');
-          location.href = 'taskpop.html?mode=tab&v=10';
+          appendLog('t-dim', '  task check failed — opening the task page in this tab');
+          location.href = 'taskpop.html?mode=tab&v=11';
         });
       return;
     }

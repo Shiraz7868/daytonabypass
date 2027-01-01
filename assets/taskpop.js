@@ -155,7 +155,7 @@
       if (st && st.status === 'completed') {
         setStep('verify', 'done');
         setChip('online', 'verified');
-        if (hintEl) hintEl.textContent = '✓ Verified — attach page pe VPS attach ho raha hai. Ye window band kar sakte ho.';
+        if (hintEl) hintEl.textContent = '✓ Verified — your VPS is attaching on the attach page. You can close this window.';
         if (startBtn) startBtn.hidden = true;
         pingOpener({ type: 'dz-completed', token: current.token });
         return;
@@ -163,7 +163,7 @@
       if (st && st.status === 'used') {
         setStep('verify', 'done');
         setChip('online', 'attached');
-        if (hintEl) hintEl.textContent = '✓ Task use ho chuka hai — attach page pe node live hai.';
+        if (hintEl) hintEl.textContent = '✓ Task already used — the node is live on your attach page.';
         if (startBtn) startBtn.hidden = true;
         return;
       }
@@ -176,7 +176,7 @@
 
     setStep('start', 'active');
     setChip('connecting', 'starting');
-    if (hintEl) hintEl.textContent = 'VPLink task ban raha hai…';
+    if (hintEl) hintEl.textContent = 'Creating the VPLink task…';
 
     let task = null;
     try {
@@ -201,7 +201,7 @@
     setStep('start', 'done');
     setStep('open', 'active');
     if (step1) step1.textContent = 'VPLink link ready';
-    if (step2) step2.textContent = 'Start test dabao → vplink page → task poora karo';
+    if (step2) step2.textContent = 'Press Start test → the VPLink page → finish the task';
     setChip('waiting', 'task ready');
 
     if (urlEl) { urlEl.hidden = false; urlEl.textContent = shortUrl; }
@@ -215,7 +215,7 @@
         location.href = shortUrl;
       });
     }
-    if (hintEl) hintEl.textContent = '"Start test" dabao — VPLink page khulega, wahan verify karo, phir ye window khud band ho jayega.';
+    if (hintEl) hintEl.textContent = 'Press "Start test" — the VPLink page opens, verify there, then this window closes itself.';
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
@@ -224,7 +224,7 @@
           copyBtn.textContent = 'Copied ✓';
           setTimeout(() => { copyBtn.textContent = 'Copy link'; }, 1600);
         } catch (e) {
-          copyBtn.textContent = 'Copy failed — link select karo';
+          copyBtn.textContent = 'Copy failed — select the link';
         }
       });
     }
@@ -248,12 +248,12 @@
       tries += 1;
       if (tries > 6) {
         clearInterval(ask);
-        failPopup('attach page se SSH line nahi mili — attach page pe wapas jao aur dobara Attach dabao');
+        failPopup('no SSH line from the attach page — go back to the attach page and press Attach again');
         return;
       }
       pingOpener({ type: 'dz-ready' });
     }, 600);
   } else {
-    failPopup('ye page attach page se khulta hai — wahan jaao aur Attach dabao');
+    failPopup('this page opens from the attach page — go there and press Attach');
   }
 })();

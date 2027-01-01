@@ -132,20 +132,20 @@
     const inPopup = openerAlive();
 
     if (inPopup) {
-      line('t-ok', '✓ old page   attach page khula hai — wahan attach shuru ho raha hai');
+      line('t-ok', '✓ old page   attach page is open — the attach is starting there');
       if (titleEl) titleEl.textContent = 'Task verified — go back to your old page';
-      if (subEl) subEl.textContent = 'Aapka attach page khula hai. Ye window khud band ho raha hai — wahan VPS attach ho jayega.';
+      if (subEl) subEl.textContent = 'Your attach page is open. This window is closing itself — your VPS attaches there.';
       if (backBtn) {
         backBtn.textContent = 'Go back to your old page';
         backBtn.setAttribute('href', '#');
         backBtn.addEventListener('click', (e) => {
           e.preventDefault();
           if (!goBack()) {
-            if (backHint) backHint.textContent = 'Ye window band karo — attach page pe attach ho raha hai.';
+            if (backHint) backHint.textContent = 'Close this window — the attach is running on your attach page.';
           }
         });
       }
-      if (backHint) backHint.textContent = 'Window band ho raha hai…';
+      if (backHint) backHint.textContent = 'Closing this window…';
       if (box) box.hidden = false;
       setChip('online', 'verified');
 
@@ -154,7 +154,7 @@
       goBack();
       await wait(400);
       if (!window.closed && backHint) {
-        backHint.textContent = 'Browser ne window close nahi ki — "Go back to your old page" dabao ya ye tab band karo.';
+        backHint.textContent = 'The browser did not close the window — press "Go back to your old page" or close this tab.';
       }
       return;
     }
@@ -162,14 +162,14 @@
     /* Plain tab: no attach page waiting — hand over the personal link. */
     line('t-ok', '✓ verified   personal attach link ready');
     if (titleEl) titleEl.textContent = 'Task verified — open your attach page';
-    if (subEl) subEl.textContent = 'Attach page khul jayega — wahan apni Daytona SSH line paste karke Attach dabao, VPS attach ho jayega.';
+    if (subEl) subEl.textContent = 'Your attach page opens — paste your Daytona SSH line there and press Attach, the VPS attaches.';
     if (urlEl) urlEl.textContent = personalLink;
     if (backBtn) backBtn.setAttribute('href', personalLink);
     if (box) box.hidden = false;
     setChip('online', 'verified');
 
     let left = 5;
-    if (backHint) backHint.textContent = `Wapas ja rahe hain… ${left}s`;
+    if (backHint) backHint.textContent = `Going back… ${left}s`;
     const timer = setInterval(() => {
       left -= 1;
       if (left <= 0) {
@@ -177,7 +177,7 @@
         location.href = personalLink;
         return;
       }
-      if (backHint) backHint.textContent = `Wapas ja rahe hain… ${left}s`;
+      if (backHint) backHint.textContent = `Going back… ${left}s`;
     }, 1000);
     if (backBtn) {
       backBtn.addEventListener('click', (e) => {
@@ -190,13 +190,13 @@
 
   if (!token) {
     if (log) log.innerHTML = '';
-    line('t-err', '✗ task token missing — attach page se VPLink task start karo.');
-    line('t-dim', '→ attach.html par wapas jao aur SSH line ke sath Attach dabao.');
+    line('t-err', '✗ task token missing — start a VPLink task from the attach page.');
+    line('t-dim', '→ go back to attach.html and press Attach with your SSH line.');
     setChip('error', 'failed');
   } else {
     completeTask().catch((err) => {
       line('t-err', `✗ ${err && err.message ? err.message : 'task failed'}`);
-      line('t-dim', '→ link expire ho gaya ho to attach page se naya task start karo.');
+      line('t-dim', '→ if the link expired, start a new task from the attach page.');
       setChip('error', 'failed');
     });
   }
