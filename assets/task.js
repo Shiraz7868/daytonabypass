@@ -1,7 +1,8 @@
 /* ==========================================================================
    Dayzero — VPLink task landing page
-   task.html?t=<token>  ->  POST /api/v1/task?action=complete {token}
-   ->  shows the user's personal link: attach.html?t=<token>
+   task.html?t=<token>  ->  POST /v1/task?action=complete {token}
+   ->  broadcasts the completion to the attach page (BroadcastChannel + localStorage)
+   ->  "Go back to your page" (closes / redirects to the attach page)
    ========================================================================== */
 (() => {
   'use strict';
@@ -11,7 +12,10 @@
   const log = $('#taskLog');
   const chip = $('#taskState');
   const box = $('#taskLink');
-  const openBtn = $('#taskOpen');
+  const backBtn = $('#taskBack');
+  const backHint = $('#taskBackHint');
+  const titleEl = $('#taskTitle');
+  const subEl = $('#taskSub');
   const urlEl = $('#taskUrl');
   const yearEl = $('#year');
 
@@ -41,6 +45,19 @@
   const ordered = location.protocol === 'https:' ? bases : bases.slice().reverse();
 
   const personalLink = `${location.origin}/attach.html?t=${encodeURIComponent(token)}`;
+
+  const broadcastDone = () => {
+    try {
+      if ('BroadcastChannel' in window) {
+        const bc = new BroadcastChannel('dayzero-vplink');
+        bc.postMessage({ type: 'completed', token });
+        setTimeout(() => { try { bc.close(); } catch (e) { /* ignore */ } }, 1500);
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      localStorage.setItem('dz_vplink_done', JSON.stringify({ token, ts: Date.now() }));
+    } catch (e) { /* private mode */ }
+  };
 
   const completeTask = async () => {
     log.innerHTML = '';
@@ -85,15 +102,61 @@
       throw new Error((data && data.error) || `http ${res.status}`);
     }
 
-    line('t-ok', '✓ vplink     task complete');
-    await wait(150);
-    line('t-ok', '✓ unlocked   personal link ready');
-    line('t-out', personalLink);
+    line('t-ok', '✓ vplink     task verified');
+    broadcastDone();
+
+    /* Is the attach page still open in another tab? It acks within ~½s. */
+    await wait(700);
+    let attachTabAlive = false;
+    try { attachTabAlive = Boolean(localStorage.getItem('dz_ack_' + token)); } catch (e) { /* ignore */ }
+
+    if (attachTabAlive) {
+      line('t-ok', '✓ old page   attach page khula hai — wahan attach khud chal raha hai');
+      if (titleEl) titleEl.textContent = 'Task verified — go back to your page';
+      if (subEl) subEl.textContent = 'Aapka attach page pehle se khula hai. Us tab pe wapas jao — popup me "Verified" dikhega aur VPS attach ho jayega.';
+      if (backHint) backHint.textContent = 'Tab switch karo — wahan attach ho raha hai. Band karna ho to ye tab close kar do.';
+    } else {
+      line('t-ok', '✓ verified   personal attach link ready');
+      if (titleEl) titleEl.textContent = 'Task verified — open your attach page';
+      if (subEl) subEl.textContent = 'Attach page khul jayega — wahan apna Daytona SSH line paste karke Attach dabao, VPS attach ho jayega.';
+    }
 
     if (urlEl) urlEl.textContent = personalLink;
-    if (openBtn) openBtn.setAttribute('href', personalLink);
+    if (backBtn) backBtn.setAttribute('href', personalLink);
     if (box) box.hidden = false;
-    setChip('online', 'unlocked');
+    setChip('online', 'verified');
+
+    /* "Go back" button: close this tab if the browser allows, else go to the attach page. */
+    if (backBtn) {
+      backBtn.addEventListener('click', (e) => {
+        let closed = false;
+        try {
+          window.close();
+          closed = window.closed;
+        } catch (err) { closed = false; }
+        if (!closed) {
+          /* Not script-closable: navigate this tab to the attach page (task already verified). */
+          e.preventDefault();
+          location.href = personalLink;
+        }
+      });
+    }
+
+    /* Auto go-back: only when there is no attach tab waiting for this one. */
+    if (!attachTabAlive && backBtn) {
+      let left = 5;
+      if (backHint) backHint.textContent = `Wapas ja rahe hain… ${left}s`;
+      const timer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(timer);
+          location.href = personalLink;
+          return;
+        }
+        if (backHint) backHint.textContent = `Wapas ja rahe hain… ${left}s`;
+      }, 1000);
+      backBtn.addEventListener('click', () => clearInterval(timer));
+    }
   };
 
   if (!token) {

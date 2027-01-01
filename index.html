@@ -12,11 +12,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=8"></script>
-  <script defer src="assets/main.js?v=8"></script>
+  <script defer src="assets/config.js?v=9"></script>
+  <script defer src="assets/main.js?v=9"></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -81,8 +81,8 @@
               <dd><span data-count="60" data-suffix="s">60s</span></dd>
             </div>
             <div class="stat">
-              <dt>Keepalive pulse</dt>
-              <dd><span data-count="4" data-suffix="m">4m</span></dd>
+              <dt>Keepalive reset</dt>
+              <dd><span>4:00 + 1:00</span></dd>
             </div>
           </dl>
         </div>
@@ -101,7 +101,7 @@
 → attach running once + keepalive loop armed in vps
 → node   registering with daytona
 ✓ vps-7f3a is live · 0.8s
-✓ keepalive in vps · timer reset every 4m · runs unlimited</pre>
+✓ keepalive in vps · timer reset at 4:00 + 1:00 remaining · runs unlimited</pre>
           </div>
         </div>
       </div>
@@ -156,7 +156,7 @@
           <article class="card step spot reveal" style="--d:.19s">
             <span class="step-n">03</span>
             <h3>Daytona picks up the node</h3>
-            <p>The bridge arms the keepalive loop inside your VPS and disconnects. The loop resets the sandbox timer every 4 minutes — the box stays running.</p>
+            <p>The bridge arms the keepalive loop inside your VPS and disconnects. The loop resets the sandbox timer at 4:00 remaining and again at 1:00 remaining - the box stays running.</p>
             <span class="step-tag">node online · keepalive armed</span>
           </article>
         </div>
@@ -202,7 +202,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><path d="M3 3l18 18"/></svg>
             </span>
             <h3>Unlimited runtime</h3>
-            <p>The keepalive loop runs inside your VPS and resets the 5-minute sandbox timer every 4 minutes — your box never pauses.</p>
+            <p>The keepalive loop runs inside your VPS and resets the 5-minute sandbox timer at 4:00 remaining and again at 1:00 remaining - your box never pauses.</p>
           </article>
 
           <article class="card spot reveal" style="--d:.25s">
@@ -238,7 +238,7 @@
               Does anything keep running on my VPS?
               <span class="plus" aria-hidden="true"></span>
             </button>
-            <div class="faq-a"><div><p>Yes — one small script inside the VPS, <code>/usr/local/bin/dayzero-keepalive.sh</code>. Every 4 minutes it restarts the sandbox timeout (5 minutes) so Daytona never pauses your box. Stop it any time with <code>pkill -f dayzero-keepalive</code>.</p></div></div>
+            <div class="faq-a"><div><p>Yes — one small script inside the VPS, <code>/usr/local/bin/dayzero-keepalive.sh</code>. Twice per 5-minute window - at 4:00 remaining and again at 1:00 remaining - it restarts the sandbox timeout so Daytona never pauses your box. Stop it any time with <code>pkill -f dayzero-keepalive</code>.</p></div></div>
           </div>
 
           <div class="faq-item">

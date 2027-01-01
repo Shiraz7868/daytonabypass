@@ -190,7 +190,7 @@
     { c: 't-out', t: '→ attach running once + keepalive loop armed in vps' },
     { c: 't-out', t: '→ node   registering with daytona' },
     { c: 't-ok', t: '✓ vps-7f3a is live · 0.8s' },
-    { c: 't-ok', t: '✓ keepalive in vps · timer reset every 4m · runs unlimited' },
+    { c: 't-ok', t: '✓ keepalive in vps · timer reset at 4:00 + 1:00 left · runs unlimited' },
   ];
 
   const heroTerm = $('#heroTerm');

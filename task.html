@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unlock — Dayzero</title>
-  <meta name="description" content="VPLink task complete — unlock your personal Dayzero link.">
+  <title>Task verified — Dayzero</title>
+  <meta name="description" content="VPLink task complete — go back to your attach page, your VPS attaches itself.">
   <meta name="theme-color" content="#05060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=8"></script>
-  <script defer src="assets/task.js?v=8"></script>
+  <script defer src="assets/config.js?v=9"></script>
+  <script defer src="assets/task.js?v=9"></script>
 </head>
 <body class="attach-page">
   <a class="skip-link" href="#task">Skip to task</a>
@@ -44,11 +44,11 @@
   <main class="attach-main">
     <section class="attach-hero">
       <div class="wrap">
-        <span class="badge reveal"><span class="dot"></span> vplink task · unlock</span>
-        <h1 class="reveal" style="--d:.06s">Unlocking your <span class="grad">link.</span></h1>
+        <span class="badge reveal"><span class="dot"></span> vplink task · verification</span>
+        <h1 class="reveal" style="--d:.06s">Verifying your <span class="grad">task.</span></h1>
         <p class="lead reveal" style="--d:.12s">
-          VPLink task verify ho raha hai. Page apna aap check karega — yahin ruko, phir
-          aapka personal link mil jayega.
+          VPLink task verify ho raha hai. Page apne aap check karega — verify hote hi
+          aapko wapas aapke attach page pe bhej diya jayega.
         </p>
       </div>
     </section>
@@ -67,14 +67,20 @@
         <div class="form-block" style="margin:0">
           <span class="block-n">✓</span>
           <div>
-            <h2 class="block-title">Aapka personal link</h2>
-            <p class="block-sub">Yeh aapka link hai — isay kholo, VPS attach hoga aur unlimited chalega.</p>
+            <h2 class="block-title" id="taskTitle">Task verified</h2>
+            <p class="block-sub" id="taskSub">
+              Ab wapas apne attach page pe jao — wahan popup me verified dikhega aur VPS khud attach ho jayega.
+            </p>
           </div>
         </div>
-        <a class="btn btn-primary btn-lg" id="taskOpen" href="attach.html">
-          Open my link
+
+        <a class="btn btn-primary btn-lg btn-block" id="taskBack" href="attach.html">
+          Go back to your page
           <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+
+        <p class="hint" id="taskBackHint">Wapas ja rahe hain… 5s</p>
+
         <code id="taskUrl" style="word-break:break-all;font-size:0.78rem"></code>
         <p class="hint">Link 30 minute tak valid hai · ek VPLink task = ek VPS attach + unlimited keepalive.</p>
       </div>

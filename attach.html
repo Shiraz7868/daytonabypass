@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Attach VPS — Dayzero</title>
-  <meta name="description" content="Attach a VPS to Daytona in one step. Paste your API key and the Daytona SSH one-liner — the bridge runs the command once and your box joins as a live node.">
+  <title>Attach VPS - Dayzero</title>
+  <meta name="description" content="Attach a VPS to Daytona in one step. Paste your API key and the Daytona SSH one-liner - VPLink task verify karo, bridge attach karke keepalive loop VPS ke andar chalu kar deta hai.">
   <meta name="theme-color" content="#05060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=8"></script>
-  <script defer src="assets/attach.js?v=8"></script>
+  <script defer src="assets/config.js?v=9"></script>
+  <script defer src="assets/attach.js?v=9"></script>
 </head>
 <body class="attach-page">
   <a class="skip-link" href="#attach">Skip to form</a>
@@ -24,7 +24,7 @@
   <div class="gridlines" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
-    <a class="brand" href="index.html" aria-label="Dayzero — home">
+    <a class="brand" href="index.html" aria-label="Dayzero - home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
       </span>
@@ -54,9 +54,8 @@
         <span class="badge reveal"><span class="dot"></span> in-vps keepalive · runs unlimited</span>
         <h1 class="reveal" style="--d:.06s">Attach your <span class="grad">VPS.</span></h1>
         <p class="lead reveal" style="--d:.12s">
-          Paste your API key and the Daytona SSH one-liner. The bridge connects, runs the
-          attach command and arms the keepalive loop inside your VPS — your box joins Daytona
-          and stays running.
+          Paste your API key and the Daytona SSH one-liner. VPLink task verify karo — bridge
+          connect hota hai, attach chalta hai aur keepalive loop aapke VPS ke andar arm ho jata hai.
         </p>
       </div>
     </section>
@@ -68,13 +67,13 @@
             <span class="block-n">01</span>
             <div>
               <h2 class="block-title">API key</h2>
-              <p class="block-sub">Your Dayzero key — starts with <code>dz_live_</code>.</p>
+              <p class="block-sub">Your Dayzero key - starts with <code>dz_live_</code>.</p>
             </div>
           </div>
 
           <div class="field">
             <label for="apiKey">API Key <span>pre-filled</span></label>
-            <input id="apiKey" name="apiKey" type="password" placeholder="dz_live_••••••••••••••••" autocomplete="off" spellcheck="false" autocapitalize="off">
+            <input id="apiKey" name="apiKey" type="password" placeholder="dz_live_" autocomplete="off" spellcheck="false" autocapitalize="off">
           </div>
 
           <div class="form-sep" aria-hidden="true"><span>Daytona SSH</span></div>
@@ -96,44 +95,60 @@
             Attach VPS
             <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="hint" id="attachHint">API key is already set - just paste the Daytona SSH line and press Attach. Pehle VPLink task poora karna hoga — task complete hote hi attach apne aap chalu ho jayega.</p>
-
-          <div class="task-box" id="taskBox" hidden>
-            <div class="task-box-head">
-              <span class="task-box-title">VPLink task — unlock your attach</span>
-              <span class="task-box-state" id="taskBoxState">waiting</span>
-            </div>
-            <a class="btn btn-primary btn-block" id="taskOpen" href="#" target="_blank" rel="noopener">
-              Open VPLink task
-              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <code id="taskUrl"></code>
-            <p class="hint" id="taskHint">Link kholo → VPLink task complete → attach apne aap start ho jayega.</p>
-          </div>
+          <p class="hint" id="attachHint">API key is already set - just paste the Daytona SSH line and press Attach. VPLink task ka popup khulega: link kholo, verify karo, wapas aao — attach khud chal jayega.</p>
         </form>
 
         <div class="term term-tall reveal" style="--d:.12s">
           <div class="term-bar">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="term-title">bridge — output</span>
+            <span class="term-title">bridge - output</span>
             <span class="term-chip" id="nodeState" data-state="idle">idle</span>
           </div>
-          <pre class="term-body" id="attachLog" aria-live="polite">Idle — paste your API key and the Daytona SSH line, then press “Attach VPS”.</pre>
+          <pre class="term-body" id="attachLog" aria-live="polite">Idle - paste your API key and the Daytona SSH line, then press "Attach VPS".</pre>
         </div>
       </div>
 
       <div class="attach-steps reveal" style="--d:.16s">
-        <div class="mini-step"><span>1</span> VPLink task — open the short link to unlock</div>
-        <div class="mini-step"><span>2</span> API key verified + SSH opens to the Daytona sandbox</div>
-        <div class="mini-step"><span>3</span> Attach runs + keepalive loop armed inside the VPS</div>
+        <div class="mini-step"><span>1</span> VPLink task popup - open the link, verify it</div>
+        <div class="mini-step"><span>2</span> Wapas aao - wahi page verified dikhata hai, attach khud chalta hai</div>
+        <div class="mini-step"><span>3</span> VPS attached + keepalive loop armed inside the box</div>
       </div>
     </section>
   </main>
 
+  <!-- VPLink task popup -->
+  <div class="modal" id="taskModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-card" role="document">
+      <div class="modal-head">
+        <span class="badge"><span class="dot"></span> vplink task · unlock</span>
+        <button class="modal-x" id="taskModalClose" type="button" aria-label="Close">×</button>
+      </div>
+
+      <h2 class="modal-title" id="taskModalTitle">Task start — verify to unlock</h2>
+
+      <ol class="task-steps" id="taskSteps">
+        <li data-step="start"><span class="ts-dot"></span><div><b>Task start</b><em id="stepStart">VPLink task ban raha hai…</em></div></li>
+        <li data-step="link"><span class="ts-dot"></span><div><b>Open VPLink link</b><em id="stepLink">link kholo aur verification poora karo</em></div></li>
+        <li data-step="verify"><span class="ts-dot"></span><div><b>Verified</b><em id="stepVerify">waiting for verification…</em></div></li>
+        <li data-step="attach"><span class="ts-dot"></span><div><b>VPS attach</b><em id="stepAttach">idle</em></div></li>
+      </ol>
+
+      <a class="btn btn-primary btn-block" id="taskOpen" href="#" target="_blank" rel="noopener" hidden>
+        Open VPLink task
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <code id="taskUrl" hidden></code>
+      <p class="hint" id="taskHint">Task start ho raha hai…</p>
+
+      <button class="btn btn-ghost btn-block" id="taskDone" type="button" hidden>Close</button>
+    </div>
+  </div>
+
   <footer class="footer">
     <div class="wrap">
       <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
-        <span>© <span id="year">2026</span> Dayzero — Daytona bypass bridge.</span>
+        <span>© <span id="year">2026</span> Dayzero - Daytona bypass bridge.</span>
         <span>fast attach · keepalive in vps · runs unlimited</span>
       </div>
     </div>

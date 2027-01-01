@@ -1209,3 +1209,135 @@ code {
 }
 
 .task-box .btn { text-decoration: none; }
+/* --------------------------------------------------------------------------
+   VPLink task popup (modal)
+   -------------------------------------------------------------------------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.modal[hidden] { display: none; }
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 6, 12, 0.72);
+  backdrop-filter: blur(7px);
+}
+
+.modal-card {
+  position: relative;
+  width: min(480px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(14, 20, 32, 0.98), rgba(8, 11, 18, 0.98));
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6);
+}
+.modal-card .btn { text-decoration: none; }
+.modal-card code {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.38);
+  color: var(--muted);
+  font-size: 0.76rem;
+  word-break: break-all;
+}
+.modal-card code[hidden] { display: none; }
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-x {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-x:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.22); background: var(--panel); }
+
+.modal-title {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.task-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 11px;
+}
+.task-steps li {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+.task-steps li.active,
+.task-steps li.done { opacity: 1; }
+.task-steps b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.task-steps em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--dim);
+  word-break: break-word;
+}
+.ts-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+.task-steps li.active .ts-dot {
+  border-color: #f5c163;
+  background: rgba(245, 193, 99, 0.3);
+  box-shadow: 0 0 0 4px rgba(245, 193, 99, 0.1);
+}
+.task-steps li.done .ts-dot {
+  border-color: var(--mint);
+  background: var(--mint);
+  box-shadow: 0 0 0 4px rgba(99, 245, 194, 0.1);
+}
+.task-steps li.error .ts-dot {
+  border-color: #f27272;
+  background: rgba(242, 114, 114, 0.35);
+}
+
+.modal .hint { margin: 0; }
