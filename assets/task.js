@@ -133,18 +133,18 @@
     if (inPopup) {
       line('t-ok', '✓ old page   attach page is open — the attach is starting there');
       if (titleEl) titleEl.textContent = 'Task verified — go back to your old page';
-      if (subEl) subEl.textContent = 'Your attach page is open. This window is closing itself — your VPS attaches there.';
+      if (subEl) subEl.textContent = 'Your attach page is open. This tab is closing itself — your VPS attaches there.';
       if (backBtn) {
         backBtn.textContent = 'Go back to your old page';
         backBtn.setAttribute('href', '#');
         backBtn.addEventListener('click', (e) => {
           e.preventDefault();
           if (!goBack()) {
-            if (backHint) backHint.textContent = 'Close this window — the attach is running on your attach page.';
+            if (backHint) backHint.textContent = 'Close this tab — the attach is running on your attach page.';
           }
         });
       }
-      if (backHint) backHint.textContent = 'Closing this window…';
+      if (backHint) backHint.textContent = 'Closing this tab…';
       if (box) box.hidden = false;
       setChip('online', 'verified');
 
@@ -153,7 +153,7 @@
       goBack();
       await wait(400);
       if (!window.closed && backHint) {
-        backHint.textContent = 'The browser did not close the window — press "Go back to your old page" or close this tab.';
+        backHint.textContent = 'The browser did not close the tab — press "Go back to your old page" or close this tab.';
       }
       return;
     }

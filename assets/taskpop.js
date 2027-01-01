@@ -155,7 +155,7 @@
       if (st && st.status === 'completed') {
         setStep('verify', 'done');
         setChip('online', 'verified');
-        if (hintEl) hintEl.textContent = '✓ Verified — your VPS is attaching on the attach page. You can close this window.';
+        if (hintEl) hintEl.textContent = '✓ Verified — your VPS is attaching on the attach page. You can close this tab.';
         if (startBtn) startBtn.hidden = true;
         pingOpener({ type: 'dz-completed', token: current.token });
         return;
@@ -215,7 +215,7 @@
         location.href = shortUrl;
       });
     }
-    if (hintEl) hintEl.textContent = 'Press "Start test" — the VPLink page opens, verify there, then this window closes itself.';
+    if (hintEl) hintEl.textContent = 'Press "Start test" — the VPLink page opens, verify there, then this tab closes itself.';
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {

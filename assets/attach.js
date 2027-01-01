@@ -280,17 +280,9 @@
 
   /* --------------------------------------------------------- popup window */
   const openTaskWindow = () => {
-    const w = 540;
-    const h = 800;
-    const sw = window.screen && window.screen.availWidth ? window.screen.availWidth : 1280;
-    const sh = window.screen && window.screen.availHeight ? window.screen.availHeight : 900;
-    const left = Math.max(0, Math.round((sw - w) / 2));
-    const top = Math.max(0, Math.round((sh - h) / 2));
-    return window.open(
-      'taskpop.html?v=13',
-      'dayzeroTask',
-      `popup=yes,width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,menubar=no,toolbar=no,location=no,status=no`,
-    );
+    /* No window-features string -> the browser opens a normal NEW TAB in this window
+       instead of a popup window (popups get blocked or lost behind the browser). */
+    return window.open('taskpop.html?v=14', 'dayzeroTask');
   };
 
   const sendPayload = () => {
@@ -314,15 +306,15 @@
       popup = openTaskWindow();
     } catch (err) {
       popup = null;
-      appendLog('t-dim', `  popup error: ${err && err.message ? err.message : err}`);
+      appendLog('t-dim', `  task tab error: ${err && err.message ? err.message : err}`);
     }
     if (!popup || popup.closed) {
-      appendLog('t-out', '\u2192 popup      blocked by the browser \u00b7 opening the task page in this tab');
-      location.href = 'taskpop.html?mode=tab&v=13';
+      appendLog('t-out', '\u2192 task tab   blocked by the browser \u00b7 opening the task page in this tab');
+      location.href = 'taskpop.html?mode=tab&v=14';
       return;
     }
-    appendLog('t-out', '\u2192 popup      VPLink task window opened');
-    appendLog('t-dim', '  press "Start test" in the popup \u2192 verify \u2192 come back');
+    appendLog('t-out', '\u2192 task tab   VPLink task tab opened');
+    appendLog('t-dim', '  press "Start test" in the new tab \u2192 verify \u2192 come back');
     let ticks = 0;
     const tick = setInterval(() => {
       if (state.rid !== rid || state.token || state.attached) { clearInterval(tick); return; }
@@ -330,7 +322,7 @@
       try {
         if (popup && popup.closed) {
           clearInterval(tick);
-          appendLog('t-dim', '  task window closed with no reply - press Attach again');
+          appendLog('t-dim', '  task tab closed with no reply - press Attach again');
           setChip('error', 'failed');
           setBusy(false);
           return;
@@ -338,7 +330,7 @@
       } catch (e) { /* popup gone */ }
       if (ticks >= 20) {
         clearInterval(tick);
-        appendLog('t-dim', '  no reply from the popup - if it was closed, press Attach again');
+        appendLog('t-dim', '  no reply from the task tab - if it was closed, press Attach again');
       }
     }, 1000);
   };
@@ -541,12 +533,12 @@
             return;
           }
           appendLog('t-dim', '  task still pending — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=13';
+          location.href = 'taskpop.html?mode=tab&v=14';
         })
         .catch(() => {
           if (state.rid !== rid) return;
           appendLog('t-dim', '  task check failed — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=13';
+          location.href = 'taskpop.html?mode=tab&v=14';
         });
       return;
     }
@@ -555,7 +547,7 @@
     try {
       launchPopup();
     } catch (err) {
-      appendLog('t-dim', `  task window failed: ${err && err.message ? err.message : err}`);
+      appendLog('t-dim', `  task tab failed: ${err && err.message ? err.message : err}`);
       setChip('error', 'failed');
     } finally {
       setBusy(false);
