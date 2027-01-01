@@ -281,7 +281,7 @@
   const openTaskWindow = () => {
     /* No window-features string -> the browser opens a normal NEW TAB in this window
        instead of a popup window (popups get blocked or lost behind the browser). */
-    return window.open('taskpop.html?v=15', 'dayzeroTask');
+    return window.open('taskpop.html?v=16', 'dayzeroTask');
   };
 
   const sendPayload = () => {
@@ -309,11 +309,11 @@
     }
     if (!popup || popup.closed) {
       appendLog('t-out', '\u2192 task tab   blocked by the browser - opening the task page in this tab');
-      location.href = 'taskpop.html?mode=tab&v=15';
+      location.href = 'taskpop.html?mode=tab&v=16';
       return;
     }
-    appendLog('t-out', '\u2192 task tab   VPLink task tab opened - link verifies by itself');
-    appendLog('t-dim', '  link verifies by itself \u2192 attach + unlimited keepalive start automatically');
+    appendLog('t-out', '\u2192 task tab   VPLink task tab opened - press Start task');
+    appendLog('t-dim', '  press "Start task" in the new tab \u2192 task completes \u2192 attach starts automatically');
     let ticks = 0;
     const tick = setInterval(() => {
       if (state.rid !== rid || state.token || state.attached) { clearInterval(tick); return; }
@@ -532,12 +532,12 @@
             return;
           }
           appendLog('t-dim', '  task still pending — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=15';
+          location.href = 'taskpop.html?mode=tab&v=16';
         })
         .catch(() => {
           if (state.rid !== rid) return;
           appendLog('t-dim', '  task check failed — opening the task page in this tab');
-          location.href = 'taskpop.html?mode=tab&v=15';
+          location.href = 'taskpop.html?mode=tab&v=16';
         });
       return;
     }

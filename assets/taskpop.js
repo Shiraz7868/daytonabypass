@@ -201,20 +201,20 @@
     setStep('start', 'done');
     setStep('open', 'active');
     if (step1) step1.textContent = 'VPLink link ready';
-    if (step2) step2.textContent = 'Opening the link automatically\u2026';
-    setChip('waiting', 'opening link');
+    if (step2) step2.textContent = 'Press "Start task" - the link opens';
+    setChip('waiting', 'task ready');
     if (urlEl) { urlEl.hidden = false; urlEl.textContent = shortUrl; }
     if (copyBtn) copyBtn.hidden = false;
     if (startBtn) {
-      /* hidden fallback only - shown if the automatic jump did not happen */
+      startBtn.hidden = false;
       startBtn.setAttribute('href', shortUrl);
       startBtn.addEventListener('click', (e) => {
         e.preventDefault();
+        /* navigate THIS tab to the VPLink short link - user pressed Start task */
         location.href = shortUrl;
       });
-      setTimeout(() => { startBtn.hidden = false; }, 6000);
     }
-    if (hintEl) hintEl.textContent = 'The link opens by itself - verifying\u2026 nothing to press.';
+    if (hintEl) hintEl.textContent = 'Press "Start task" - the VPLink page opens; when the task completes this tab closes itself and your VPS attaches automatically.';
 
     if (copyBtn) {
       copyBtn.addEventListener('click', async () => {
@@ -229,9 +229,6 @@
     }
 
     pollHere();
-
-    /* No "Start test" click: open the VPLink link ourselves right away. */
-    setTimeout(() => { location.href = shortUrl; }, 700);
   };
 
   /* ---------------------------------------------------------------- bootstrap */

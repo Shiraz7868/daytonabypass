@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attach VPS - Dayzero</title>
-  <meta name="description" content="Attach a VPS to Daytona in one step. Paste your own Daytona API key and the Daytona SSH one-liner - the VPLink link verifies by itself and the bridge attaches the box and arms the keepalive loop inside your VPS.">
+  <meta name="description" content="Attach a VPS to Daytona in one step. Paste your own Daytona API key and the Daytona SSH one-liner - press Start task in the new tab, and when the task completes the bridge attaches the box and arms the keepalive loop inside your VPS.">
   <meta name="theme-color" content="#05060a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=15">
+  <link rel="stylesheet" href="assets/style.css?v=16">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305060a'/%3E%3Cpath d='M18 4 8 18h6l-1 10 10-14h-6l1-10Z' fill='%2363f5c2'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
-  <script defer src="assets/config.js?v=15"></script>
-  <script defer src="assets/attach.js?v=15"></script>
+  <script defer src="assets/config.js?v=16"></script>
+  <script defer src="assets/attach.js?v=16"></script>
 </head>
 <body class="attach-page">
   <a class="skip-link" href="#attach">Skip to form</a>
@@ -54,8 +54,8 @@
         <span class="badge reveal"><span class="dot"></span> in-vps keepalive · runs unlimited</span>
         <h1 class="reveal" style="--d:.06s">Attach your <span class="grad">VPS.</span></h1>
         <p class="lead reveal" style="--d:.12s">
-          Paste your own Daytona API key and the Daytona SSH one-liner and press Attach - the VPLink link verifies by itself and the bridge
-          connects, the attach runs, and the keepalive loop is armed inside your VPS.
+          Paste your own Daytona API key and the Daytona SSH one-liner and press Attach - a new tab opens, press Start task there, and when the task completes
+          the bridge connects, attaches the box and arms the keepalive loop inside your VPS by itself.
         </p>
       </div>
     </section>
@@ -95,7 +95,7 @@
             Attach VPS
             <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="hint" id="attachHint">Paste your own Daytona API key and the Daytona SSH line, then press Attach. A new tab opens, the VPLink link verifies by itself, that tab closes and your VPS attaches with unlimited keepalive - nothing else to press.</p>
+          <p class="hint" id="attachHint">Paste your own Daytona API key and the Daytona SSH line, then press Attach. A new tab opens - press "Start task" there; once the task completes that tab closes and your VPS attaches with unlimited keepalive automatically.</p>
         </form>
 
         <div class="term term-tall reveal" style="--d:.12s">
@@ -109,8 +109,8 @@
       </div>
 
       <div class="attach-steps reveal" style="--d:.16s">
-        <div class="mini-step"><span>1</span> A new tab opens - the VPLink link opens and verifies by itself (no clicks)</div>
-        <div class="mini-step"><span>2</span> Verified - the tab closes and the attach starts automatically on this page</div>
+        <div class="mini-step"><span>1</span> A new tab opens - press "Start task" in it</div>
+        <div class="mini-step"><span>2</span> Task completes - the tab closes, the attach starts automatically on this page</div>
         <div class="mini-step"><span>3</span> VPS attach + unlimited keepalive loop armed inside the box</div>
       </div>
     </section>
